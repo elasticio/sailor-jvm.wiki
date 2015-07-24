@@ -9,7 +9,7 @@ git archive master | docker run -i -a stdin -a stdout -a stderr elasticio/appbui
 3) Подготовить файл с .env переменными, можно взять этот 
 https://github.com/elasticio/sailor-jvm/blob/master/.env 
 
-4) Создать заранее очередь javasailor:test_exec:step_1:messages
+4) Создать заранее очередь javasailor:test_exec:step_1:messages в RabbitMQ  
 
 5) запустить myslug.tgz с помощью apprunner:
 cat myslug.tgz | docker run -i -a stdin -a stdout -a stderr --env-file /home/lena/elasticio/platform2/sailor-jvm/.env elasticio/apprunner bash sail.sh
