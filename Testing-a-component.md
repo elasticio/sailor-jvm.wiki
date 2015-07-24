@@ -1,4 +1,4 @@
-1) cтянуть свежий  elasticio/appbuilder: 
+1) cтянуть свежий  elasticio/appbuilder:   
           docker pull elasticio/appbuilder
 
 2) зайти в папку с компонентом (sapbydesign, или любой другой) и выполнить
