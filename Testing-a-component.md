@@ -1,5 +1,6 @@
 1) cтянуть свежий  elasticio/appbuilder:   
           docker pull elasticio/appbuilder
+          docker pull elasticio/apprunner 
 
 2) зайти в папку с компонентом (sapbydesign, или любой другой) и выполнить  
 git archive master | docker run -i -a stdin -a stdout -a stderr elasticio/appbuilder - > myslug.tgz  
