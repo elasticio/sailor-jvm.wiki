@@ -1,14 +1,37 @@
 # Prerequisites
 
+Please refer to any document available on the Internet to generate gpg keys if you don't have any yet.
+It is required to have valid keys to sign the archives.
+Long story short, what you will need is to run something like:
+````
+gpg --full-gen-key
+````
+
 Before releasing a new Sailor version please make sure you have your `~/.gradle/gradle.properties` file. An example of this configuration file is shown below:
 
 ````
-signing.keyId=A119E73C
+signing.keyId=SCD44FAB
 signing.password=very_secret
 signing.secretKeyRingFile=/Users/igor/.gnupg/secring.gpg
 ````
+- signing.keyId - your key Id. You can find it with the command
+````
+~ gpg -K
 
-The build process executes among integration test among other tests. These integration tests require a RabbitMQ instance up and running. For that purpose please execute the `rabbitmq-server` command. The results should look like the following.
+sec   rsa4096 2021-01-25 [SC] [expires: 2023-01-25]
+      52E8TE4E39A7362QQE17B708AD8E779ESCD44FAB
+uid           [ultimate] Pavlo Voropaiev <mail@example.com>
+ssb   rsa4096 2021-01-25 [E] [expires: 2023-01-25]
+````
+What you need is to copy the last 8 digits of the keyId (`SCD44FAB` in this case).
+- signing.password - your passphrase
+- signing.secretKeyRingFile - The absolute path to the secret key ring file containing your private key. Since gpg 2.1, you need to export the keys with command 
+````
+gpg --keyring secring.gpg --export-secret-keys > ~/.gnupg/secring.gpg
+````
+
+# RabbitMQ Server
+The build process executes аn integration test among other tests. These integration tests require a RabbitMQ instance up and running. For that purpose please execute the `rabbitmq-server` command. The results should look like the following.
 
 ````
   ~ rabbitmq-server 
@@ -37,13 +60,15 @@ Now you are ready to release Sailor.
 
 Now go to your local copy of the Sailor code and perform the following steps
 
-1. Bump sailor version to the target release, say our new release version is 3.0.0. Please change the version in the `build.gradle` as shown below:
+NOTE: If you push any changes to the Sailor GitHub repository with X.X.X-SNAPSHOT, circle.ci will automatically upload the SNAPSHOT version to Sonatype repository.
+
+1. Bump sailor version to the target release, say our new release version is 3.0.0. Please change the version in the `build.gradle` as shown below (you must remove `-SNAPSHOT` from the version in order to push to the staging repo):
 
 ````
 version = '3.0.0'
 ````
 
-2. Now execute the following command to upload the archives
+2. Now execute the following command to upload the archives. You can find the credentials in Bitwarden (`Sonatype elasticio AND JIRA`)
 
 ````
 gradle clean build uploadArchives -PsonatypeUsername=YOUR_USERNAME -PsonatypePassword=YOUR_PASSWORD
@@ -55,7 +80,15 @@ BUILD SUCCESSFUL in 47s
 13 actionable tasks: 13 executed
 ````
 
-3. Go to [Repository Manager](https://oss.sonatype.org/) and login with your credentials
+NOTE: In this step integration tests will be executed. You may have your tests failed with these logs:
+````
+java.lang.RuntimeException: java.security.InvalidKeyException: Illegal key size
+	at io.elastic.sailor.impl.CryptoServiceImpl.encrypt(CryptoServiceImpl.java:85)
+....
+````
+This can be easily fixed by replacing 2 JAR files in your JAVA security folder. See the steps to follow here: https://opensourceforgeeks.blogspot.com/2014/09/how-to-install-java-cryptography.html
+
+3. Go to [Repository Manager](https://oss.sonatype.org/) and log in with your credentials (the same Sonatype credentials)
 
 4. Under `Staging Repositories` you will find a freshly created repo for elastic.io
 
