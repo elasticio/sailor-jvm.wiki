@@ -30,6 +30,13 @@ What you need is to copy the last 8 digits of the keyId (`SCD44FAB` in this case
 gpg --keyring secring.gpg --export-secret-keys > ~/.gnupg/secring.gpg
 ````
 
+**Important NOTE:** You must send your keys to public servers in advance. Otherwise, you will get `Event: Failed: Signature Validation` after you upload archives to the staging repo. You can do it in this way:
+````
+gpg --export --armor SCD44FAB > fileName.pub
+````
+Then go to https://keys.openpgp.org/upload and upload the file there.
+
+
 # RabbitMQ Server
 The build process executes аn integration test among other tests. These integration tests require a RabbitMQ instance up and running. For that purpose please execute the `rabbitmq-server` command. The results should look like the following.
 
