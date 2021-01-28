@@ -73,4 +73,18 @@ You can check the process in the `Activity` tab. Use the `Refresh` button to get
 
 <img width="488" alt="Nexus Repository Manager 2021-01-28 13-56-29" src="https://user-images.githubusercontent.com/464220/106141617-a8228c80-6170-11eb-8948-ddd34c53c58b.png">
 
+7. Use the staging repo for testing
+
+In the `Summary` tab you can find the URL of the repo. Use this url in your components to test the Sailor version before it is finally released and published to Maven central
+
+<img width="291" alt="Nexus Repository Manager 2021-01-28 13-58-47" src="https://user-images.githubusercontent.com/464220/106141802-f899ea00-6170-11eb-90dd-206522290830.png">
+
+8. Release it
+
+Once you finally decided that you want to publish the Sailor artefacts to Maven Central, hit the `Release` button, provide the description in the confirmation popup, confirm and wait for the process to complete. Once the artefacts were successfully published to Maven Central, your staging repository will be deleted.
+
+9. Use the artefacts from Maven Central
+
+Usually it takes 8 to 24 hour for the published artefacts to appear on Maven Central. Just check [here](https://search.maven.org/search?q=a:sailor-jvm) to find out if the Sailor version is finally publicly available.
+
 
