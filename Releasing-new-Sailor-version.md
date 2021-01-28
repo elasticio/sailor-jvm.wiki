@@ -57,3 +57,20 @@ BUILD SUCCESSFUL in 47s
 
 3. Go to [Repository Manager](https://oss.sonatype.org/) and login with your credentials
 
+4. Under `Staging Repositories` you will find a freshly created repo for elastic.io
+
+<img width="717" alt="Nexus Repository Manager 2021-01-28 13-48-33" src="https://user-images.githubusercontent.com/464220/106140893-a906ee80-616f-11eb-920f-ff142b728d66.png">
+
+5. Close the repository
+
+Select the repository and click on the `Close` button. A popup confirmation will appear and ask you for a description. Type something like "Releasing version 3.0.0" and hit the button.
+
+<img width="403" alt="Nexus Repository Manager 2021-01-28 13-52-17" src="https://user-images.githubusercontent.com/464220/106141193-1024a300-6170-11eb-9aab-5c2bd5169596.png">
+
+6. Wait until the repo is closed
+
+You can check the process in the `Activity` tab. Use the `Refresh` button to get the update of the latest status. Once the repository is finally closed, the `Release` button is enabled.
+
+<img width="488" alt="Nexus Repository Manager 2021-01-28 13-56-29" src="https://user-images.githubusercontent.com/464220/106141617-a8228c80-6170-11eb-8948-ddd34c53c58b.png">
+
+
