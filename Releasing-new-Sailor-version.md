@@ -87,4 +87,8 @@ Once you finally decided that you want to publish the Sailor artefacts to Maven 
 
 Usually it takes 8 to 24 hour for the published artefacts to appear on Maven Central. Just check [here](https://search.maven.org/search?q=a:sailor-jvm) to find out if the Sailor version is finally publicly available.
 
+10. Bump the new SNAPSHOT version
+
+Now go to your `build.gradle` file and bump the version again. But this time it should be a SNAPSHOT version. For example `3.0.1-SNAPSHOT`. Commit your changes back to GitHub and merge into `master` branch.
+
 
