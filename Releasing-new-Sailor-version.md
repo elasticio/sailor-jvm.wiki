@@ -69,22 +69,24 @@ Now go to your local copy of the Sailor code and perform the following steps
 
 NOTE: If you push any changes to the Sailor GitHub repository with X.X.X-SNAPSHOT, circle.ci will automatically upload the SNAPSHOT version to Sonatype repository.
 
-1. Bump sailor version to the target release, say our new release version is 3.0.0. Please change the version in the `build.gradle` as shown below (you must remove `-SNAPSHOT` from the version in order to push to the staging repo):
+In order to release the production-grade Sailor:
+
+1. Bump Sailor version to the target release, say our new release version is 4.0.2. Please change the version in the `build.gradle` as shown below (you must remove `-SNAPSHOT` from the version in order to push to the staging repo):
 
 ````
-version = '3.0.0'
+version = '4.0.2'
 ````
 
-2. Now execute the following command to upload the archives. You can find the credentials in Bitwarden (`Sonatype elasticio AND JIRA`)
+2. Now execute the following command to build the bundle file:
 
 ````
-gradle clean build uploadArchives -PsonatypeUsername=YOUR_USERNAME -PsonatypePassword=YOUR_PASSWORD
+./gradlew clean publishToMavenLocal
 .
 .
 .
 .
 BUILD SUCCESSFUL in 47s
-13 actionable tasks: 13 executed
+14 actionable tasks: 14 executed
 ````
 
 NOTE: In this step integration tests will be executed. You may have your tests failed with these logs:
@@ -95,23 +97,15 @@ java.lang.RuntimeException: java.security.InvalidKeyException: Illegal key size
 ````
 This can be easily fixed by replacing 2 JAR files in your JAVA security folder. See the steps to follow here: https://opensourceforgeeks.blogspot.com/2014/09/how-to-install-java-cryptography.html
 
-3. Go to [Repository Manager](https://oss.sonatype.org/) and log in with your credentials (the same Sonatype credentials)
+3. Go to [Repository Manager](https://oss.sonatype.org/) and log in with your credentials (You can find the credentials in Bitwarden (`Sonatype elasticio AND JIRA`))
 
-4. Under `Staging Repositories` you will find a freshly created repo for elastic.io
+4. Under `Staging Upload` Select Upload Mode: Artifact Bundle.
 
-<img width="717" alt="Nexus Repository Manager 2021-01-28 13-48-33" src="https://user-images.githubusercontent.com/464220/106140893-a906ee80-616f-11eb-920f-ff142b728d66.png">
+<img width="1002" alt="image" src="https://github.com/elasticio/sailor-jvm/assets/8449044/96b81377-a24a-4c18-b411-e9ea3efaaa49">
 
-5. Close the repository
+And select your 'bundle.jar' file form the './build/sailorReleaseBundle' folder and click 'Upload Bundle'.
 
-Select the repository and click on the `Close` button. A popup confirmation will appear and ask you for a description. Type something like "Releasing version 3.0.0" and hit the button.
-
-<img width="403" alt="Nexus Repository Manager 2021-01-28 13-52-17" src="https://user-images.githubusercontent.com/464220/106141193-1024a300-6170-11eb-9aab-5c2bd5169596.png">
-
-6. Wait until the repo is closed
-
-You can check the process in the `Activity` tab. Use the `Refresh` button to get the update of the latest status. Once the repository is finally closed, the `Release` button is enabled.
-
-<img width="488" alt="Nexus Repository Manager 2021-01-28 13-56-29" src="https://user-images.githubusercontent.com/464220/106141617-a8228c80-6170-11eb-8948-ddd34c53c58b.png">
+5. Now you can go to the 'Staging repositories' and see that the repository is already closed (it is done automatically for all uploaded bundles)
 
 7. Use the staging repo for testing
 
