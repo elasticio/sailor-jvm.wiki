@@ -107,15 +107,9 @@ And select your 'bundle.jar' file form the './build/sailorReleaseBundle' folder 
 
 5. Now you can go to the 'Staging repositories' and see that the repository is already closed (it is done automatically for all uploaded bundles)
 
-7. Use the staging repo for testing
+6. Test and then release it
 
-In the `Summary` tab you can find the URL of the repo. Use this url in your components to test the Sailor version before it is finally released and published to Maven central
-
-<img width="291" alt="Nexus Repository Manager 2021-01-28 13-58-47" src="https://user-images.githubusercontent.com/464220/106141802-f899ea00-6170-11eb-90dd-206522290830.png">
-
-8. Release it
-
-Once you finally decided that you want to publish the Sailor artefacts to Maven Central, hit the `Release` button, provide the description in the confirmation popup, confirm and wait for the process to complete. Once the artefacts were successfully published to Maven Central, your staging repository will be deleted.
+Once you finally decided that you are fine with the version and you want to publish the Sailor artefacts to Maven Central, hit the `Release` button, provide the description in the confirmation popup, confirm and wait for the process to complete. Once the artefacts were successfully published to Maven Central, your staging repository will be deleted.
 
 9. Use the artefacts from Maven Central
 
