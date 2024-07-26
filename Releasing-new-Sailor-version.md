@@ -76,15 +76,23 @@ Run in the Sailor folder:
 ./gradlew clean build shadowJar
 
 ````
-This will build a file and put it into the `build/libs` folder.
+This will build a file and put it into the `build/libs` folder. E.g. `sailor-jvm-4.0.3-SNAPSHOT.jar`
 
-Copy this file to the component you want to test with the latest snapshot version into the `lib` folder and let the Gradle know Sailor is located in the filesystem instead of looking it up in Maven Central. For it go to the `build.gradle` file in the component root and in the `dependencies` section comment or temporarily remove the current Sailor line. It looks like the following:
+Copy this file to the component you want to test with the latest snapshot version into the `lib` folder (create it in the component's root if it does not exist) and let the Gradle know Sailor is located in the filesystem instead of looking it up in Maven Central. For it go to the `build.gradle` file in the component root and in the `dependencies` section comment or temporarily remove the current Sailor line. It looks like the following:
 ````
-compile 'io.elastic:sailor-jvm:4.0.3'
+compile 'io.elastic:sailor-jvm:4.0.3' // For older Gradle versions (E.g. 5.4.1)
+````
+or 
+````
+implementation 'io.elastic:sailor-jvm:4.0.3' // For newer Gradle versions (e.g. 7.5.1)
 ````
 and add the line into that section:
 ````
-compile files("./lib/sailor-jvm-4.0.3-SNAPSHOT-all.jar")
+compile files("./lib/sailor-jvm-4.0.3-SNAPSHOT.jar") // For older Gradle versions (E.g. 5.4.1)
+````
+or
+````
+implementation files("./lib/sailor-jvm-4.0.3-SNAPSHOT.jar") // For newer Gradle versions (e.g. 7.5.1)
 ````
 
 This is it to be able to push a component to the platform and test it with the snapshot version.
