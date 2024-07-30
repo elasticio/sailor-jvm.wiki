@@ -134,6 +134,9 @@ And select your 'bundle.jar' file form the './build/sailorReleaseBundle' folder 
 
 5. Now you can go to the 'Staging repositories' and see that the repository is already closed (it is done automatically for all uploaded bundles)
 
+![image](https://github.com/user-attachments/assets/fd7301c3-11f0-48e5-b8a9-d1d696e9d24a)
+
+
 6. Test and then release it
 
 Once you finally decided that you are fine with the version and you want to publish the Sailor artefacts to Maven Central, hit the `Release` button, provide the description in the confirmation popup, confirm and wait for the process to complete. Once the artefacts were successfully published to Maven Central, your staging repository will be deleted.
