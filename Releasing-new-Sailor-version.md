@@ -69,6 +69,8 @@ Now you are ready to release Sailor.
 Prior to releasing you want to test the Sailor first. Historically, we used to publish Sailor snapshot versions to Maven Central. At some point they have stopped providing such feature. Instead, we introduced a Gradle build script that creates a fat JAR file (an archive containing the Sailor itself along with all the sub-dependencies). This file will be created and stored as a CircleCi artifact for 30 days. 
 To download the file push Sailor code to the Github branch with the -SNAPSHOT version and wait until all the CircleCi build jobs finish (incl. dependencies audit, tests and test_and_build_snapshot). Once all is done, go to the `test_and_build_snapshot` build on CircleCi and navigate to the `Artifacts` tab and find the file there - e.g. `sailor-jvm-4.0.3-SNAPSHOT.jar`
 
+<img width="1167" alt="image" src="https://github.com/user-attachments/assets/586faaef-ee2e-451a-a6d6-0737f9b6db9d">
+
 Copy this file to the component you want to test with the latest snapshot version into the `lib` folder (create it in the component's root if it does not exist) and let the Gradle know Sailor is located in the filesystem instead of looking it up in Maven Central. For it go to the `build.gradle` file in the component root and in the `dependencies` section comment or temporarily remove the current Sailor line. It looks like the following:
 ````
 compile 'io.elastic:sailor-jvm:4.0.3' // For older Gradle versions (E.g. 5.4.1)
