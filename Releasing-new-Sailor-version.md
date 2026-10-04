@@ -107,7 +107,7 @@ Make sure to remove the `-SNAPSHOT` suffix.
 Run the following command to create the release bundle:
 
 ```bash
-./gradlew build
+./gradlew clean build
 ```
 
 This will generate a zip file at `build/bundle/sailor-jvm-bundle-X.X.X.zip` (where `X.X.X` is the version). This bundle contains all the necessary artifacts, signatures, and checksums for publishing to Maven Central.
